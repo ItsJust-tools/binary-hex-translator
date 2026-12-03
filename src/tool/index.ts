@@ -9,6 +9,7 @@ export {
   roundTrips,
 } from './tool-definition';
 export { summaryText } from './summary';
+export { useTranslatorHotkeys } from './hotkeys';
 export { Canvas } from './components/Canvas';
 export { Sidebar } from './components/Sidebar';
 export { Toolbar } from './components/Toolbar';

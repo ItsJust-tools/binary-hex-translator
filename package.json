@@ -1,6 +1,6 @@
 {
   "name": "binary-hex-translator",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Convert text to and from binary, hex, octal and decimal representations with live two-way conversion.",
   "license": "MIT",

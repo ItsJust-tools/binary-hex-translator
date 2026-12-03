@@ -4,7 +4,7 @@ export const toolConfig = {
   category: 'Converter',
   description:
     'Convert text to and from binary, hex, octal and decimal representations with live two-way conversion.',
-  version: '1.0.0',
+  version: '1.4.1',
   exportFormats: ['png', 'jpeg', 'webp', 'pdf'] as import('@itsjust/core').ExportFormat[],
   features: {
     export: true,
