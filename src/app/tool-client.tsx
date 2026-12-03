@@ -10,7 +10,15 @@ import {
 } from 'react';
 import { ToolShell, useTool, ImportExport } from '@itsjust/core';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
-import { toolConfig, templateBaseVersion, Canvas, Toolbar, Sidebar, summaryText } from '@/tool';
+import {
+  toolConfig,
+  templateBaseVersion,
+  Canvas,
+  Toolbar,
+  Sidebar,
+  summaryText,
+  useTranslatorHotkeys,
+} from '@/tool';
 import { binaryHexTranslatorTool } from '@/tool/tool-definition';
 import type { ToolState } from '@/tool/types';
 
@@ -65,6 +73,15 @@ export default function ToolClient() {
     }
   }, [showToast, state, title]);
 
+  const handleSwitchBase = useCallback(
+    (base: ToolState['activeBase']) => {
+      setToolData((prev) => (prev.activeBase === base ? prev : { ...prev, activeBase: base }));
+    },
+    [setToolData]
+  );
+
+  useTranslatorHotkeys({ onSwitchBase: handleSwitchBase, onCopyResult: handleCopyResult });
+
   const handleShare = useCallback(async () => {
     setIsSharing(true);
     try {
@@ -118,7 +135,7 @@ export default function ToolClient() {
   const sidebarContent = <Sidebar state={state} onChange={(next) => setToolData(() => next)} />;
 
   const canvasContent = (
-    <div ref={canvasRef}>
+    <div ref={canvasRef} className="flex min-w-0 flex-1 flex-col">
       <Canvas
         state={state}
         onChange={(next) => setToolData(() => next)}

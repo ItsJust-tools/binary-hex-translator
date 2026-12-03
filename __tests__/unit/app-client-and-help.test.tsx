@@ -68,11 +68,12 @@ vi.mock('@/tool', () => ({
   toolConfig: {
     id: 'binary-hex-translator',
     name: 'Binary Hex Translator',
-    version: '1.0.0',
+    version: '1.4.1',
     features: { sidebar: true },
     theme: { brand: 'Binary Hex Translator' },
   },
-  templateBaseVersion: '1.1.0',
+  templateBaseVersion: '1.4.1',
+  useTranslatorHotkeys: () => {},
   Canvas: ({ state }: { state: Record<string, unknown> }) => (
     <div>canvas:{String(state.activeBase)}</div>
   ),

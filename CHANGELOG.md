@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-03
+
+### Added
+
+- Real keyboard hotkeys for the panel shortcuts documented in the sidebar (`T` text, `B` binary, `H` hex, `O` octal, `D` decimal, `Y` copy output) via a global `keydown` handler that is ignored while focus is inside a text control.
+
+### Fixed
+
+- Full-space canvas: the canvas root now stretches to fill the available width (`flex min-w-0 flex-1`), removing the large dead band on the right of the viewport on desktop.
+- Switching input base now re-encodes the current bytes into the target panel instead of showing a stale value.
+- Mobile touch targets: toolbar/select/buttons and canvas panels are now at least 44px tall.
+- Low-contrast text raised to meet WCAG AA (status bar, muted labels, `Copy output` button, sidebar text).
+- Added `aria-label`s to per-panel copy buttons.
+
 ### Added
 
 - **Binary Hex Translator (v1.0.0)**: First release — live two-way conversion between text and binary/hex/octal/decimal with byte grouping, configurable separators (space/none/comma), 8/16-bit width, byte view table, UTF-8 multibyte support with clear error messages, clipboard copy, keyboard shortcuts, shareable URL state, and image/PDF export.
