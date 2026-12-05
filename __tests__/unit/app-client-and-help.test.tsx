@@ -80,6 +80,7 @@ vi.mock('@/tool', () => ({
   Toolbar: () => <div>toolbar</div>,
   Sidebar: () => <div>sidebar</div>,
   summaryText: () => 'summary',
+  copyOutputText: (state: unknown, title: string) => `${title}\nsummary`,
 }));
 
 vi.mock('@/tool/tool-definition', () => ({

@@ -7,6 +7,7 @@ import {
   parseNumericInput,
   decodeNumericToText,
   byteRows,
+  copyOutputText,
 } from '@/tool/convert';
 import {
   serializeState,
@@ -373,5 +374,54 @@ describe('full round trips', () => {
 
   it('keeps every base key valid', () => {
     expect(BASE_KEYS).toEqual(['text', 'binary', 'hex', 'octal', 'decimal']);
+  });
+});
+
+describe('copyOutputText', () => {
+  it('includes every encoding when the text panel is active', () => {
+    const text = copyOutputText(state({ activeBase: 'text', text: 'Hi' }), 'Binary Hex Translator');
+    expect(text).toBe(
+      'Binary Hex Translator\n' +
+        'Text: Hi\n' +
+        'Binary: 01001000 01101001\n' +
+        'Hex: 48 69\n' +
+        'Octal: 110 151\n' +
+        'Decimal: 72 105'
+    );
+  });
+
+  it('includes decoded text and other encodings when a numeric panel is active', () => {
+    const text = copyOutputText(
+      state({ activeBase: 'hex', hex: '48 69' }),
+      'Binary Hex Translator'
+    );
+    expect(text).toBe(
+      'Binary Hex Translator\n' +
+        'Text: Hi\n' +
+        'Binary: 01001000 01101001\n' +
+        'Octal: 110 151\n' +
+        'Decimal: 72 105'
+    );
+    expect(text).not.toContain('Hex:');
+  });
+
+  it('respects separator and bit width settings', () => {
+    const text = copyOutputText(
+      state({ activeBase: 'text', text: 'A', separator: 'comma', bits: 16 }),
+      'T'
+    );
+    expect(text).toContain('Hex: 41');
+    // 16-bit mode pads the trailing byte to a 16-bit group.
+    expect(text).toContain('Binary: 0100000100000000');
+  });
+
+  it('reports the parse error instead of stale encodings', () => {
+    const text = copyOutputText(state({ activeBase: 'hex', hex: 'zz' }), 'T');
+    expect(text).toBe('T\n"zz" is not a valid hex value');
+  });
+
+  it('uses em dashes for empty values', () => {
+    const text = copyOutputText(state({ activeBase: 'text', text: '' }), 'T');
+    expect(text).toBe('T\nText: —\nBinary: —\nHex: —\nOctal: —\nDecimal: —');
   });
 });

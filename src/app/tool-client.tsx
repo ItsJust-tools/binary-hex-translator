@@ -17,6 +17,7 @@ import {
   Toolbar,
   Sidebar,
   summaryText,
+  copyOutputText,
   useTranslatorHotkeys,
 } from '@/tool';
 import { binaryHexTranslatorTool } from '@/tool/tool-definition';
@@ -65,7 +66,7 @@ export default function ToolClient() {
 
   const handleCopyResult = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(`${title}\n${summaryText(state)}`);
+      await navigator.clipboard.writeText(copyOutputText(state, title));
       showToast('Result copied to clipboard', 'success');
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Failed to copy result';

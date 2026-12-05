@@ -24,5 +24,6 @@ export {
   parseNumericInput,
   decodeNumericToText,
   byteRows,
+  copyOutputText,
 } from './convert';
 export type { ConvertResult, ByteRow, EncodeOptions } from './convert';
