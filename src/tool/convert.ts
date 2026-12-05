@@ -1,4 +1,4 @@
-import { type BaseKey, type Separator } from './types';
+import type { BaseKey, Separator, ToolState } from './types';
 
 export interface EncodeOptions {
   separator: Separator;
@@ -215,4 +215,53 @@ export function byteRows(text: string): ByteRow[] {
     }
   }
   return rows;
+}
+
+/**
+ * Build the clipboard payload for "Copy output". Returns the active input
+ * plus all four numeric encodings of the current conversion, or the error
+ * message when the input cannot be parsed.
+ */
+export function copyOutputText(state: ToolState, title: string): string {
+  let error: string | undefined;
+  let decodedText = state.text;
+  let bytes: number[] = [];
+
+  if (state.activeBase === 'text') {
+    bytes = textToBytes(state.text);
+  } else {
+    const input =
+      state.activeBase === 'binary'
+        ? state.binary
+        : state.activeBase === 'hex'
+          ? state.hex
+          : state.activeBase === 'octal'
+            ? state.octal
+            : state.decimal;
+    const result = decodeNumericToText(input, state.activeBase, state.bits);
+    if (result.error) {
+      error = result.error;
+    } else {
+      decodedText = result.value;
+      bytes = textToBytes(decodedText);
+    }
+  }
+
+  if (error) {
+    return `${title}\n${error}`;
+  }
+
+  const outputs = convertAll(bytes, { separator: state.separator, bits: state.bits });
+  const active = state.activeBase;
+  const allRows: [string, string][] = [
+    ['Text', decodedText],
+    ['Binary', outputs.binary],
+    ['Hex', outputs.hex],
+    ['Octal', outputs.octal],
+    ['Decimal', outputs.decimal],
+  ];
+  // Never repeat the active panel; for text input use the raw input.
+  const rows = allRows.filter(([label]) => label.toLowerCase() !== active);
+  if (active === 'text') rows.unshift(['Text', state.text]);
+  return [title, ...rows.map(([label, value]) => `${label}: ${value || '—'}`)].join('\n');
 }
